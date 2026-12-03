@@ -1,0 +1,119 @@
+.navBar{
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  font-size: 26px;  
+  width: 100%;
+  transition: width 1.8s ease;
+  z-index: 5;
+}
+.logoLondon{
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 43.5px;
+  border: black solid 1px;
+  border-left: none;
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+  align-items: center;
+  line-height: 0.9;
+  padding-bottom: 1px;
+}
+.logoLondonFondo {
+  position: absolute;
+  inset: 0;
+}
+.logoLondonTransparente, .logoLondonFluido {
+  background: linear-gradient(120deg, #fc5800, #f75007, #f1470d, #ec3f14, #e6361a, #fc5800);
+  background-size: 300% 300%;
+  animation: fluidoLogo 8s ease infinite;
+  transition: opacity 0.8s ease-out;
+}
+.logoLondonFluido {
+  opacity: 1;
+}
+.logoLondonTransparente {
+  opacity: 0;
+}
+
+@keyframes fluidoLogo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.marquesina {
+  --move-initial: -25%;
+  --move-final: -50%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: fit-content;
+  transform: translateX(var(--move-initial));
+  animation: scroll 40s linear infinite;
+  will-change: transform;
+}
+.grupoMarquesina{
+  display: flex;
+  white-space: nowrap;
+  flex-shrink: 0;
+  gap: 5px;
+  padding-right: 5px;
+  font-family: 'korolev-condensed';
+  font-weight: bold;
+}
+@keyframes scroll {
+  0% { transform: translateX(var(--move-initial)); }
+  100% { transform: translateX(var(--move-final)); }
+}
+
+.menuIcon {
+  display: flex;
+  margin-left: auto;
+  cursor: pointer;
+  transition: opacity 0.9s ease, background-color 0.2s ease, border 0.2s ease;
+}
+.navBar button{
+  font-size: 43px;
+  font-family: "Times New Roman", serif;
+  height: 43.5px;
+  width: 50.25px;
+  color: rgba(0, 6, 6, 0.811);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  justify-content: center;
+  align-items: center;
+  border-left: black solid 1px;
+  border-top: black solid 1px;
+  border-bottom: black solid 1px;
+  border-right: none;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+  flex-shrink: 0;
+}
+.menuIconTexto {
+  position: relative;
+  z-index: 1;
+}
+.navBar button:hover{
+  border-left: black solid 1px;
+  border-top: black solid 1px;
+  border-bottom: black solid 1px;
+  border-right: none;
+  border-top-right-radius: none;
+  border-bottom-right-radius: none;
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+}
+.munequito{
+  font-family: "NumberOne";
+  font-weight: normal;
+}

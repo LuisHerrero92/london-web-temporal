@@ -1,0 +1,145 @@
+.popupCookiesOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.popupCookies {
+  width: 100%;
+  max-width: 380px;
+  background: var(--blancoCrudo);
+  box-sizing: border-box;
+  border: 1px solid #1a1a1a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.popupCookiesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(243, 102, 50);
+  color: #1a1a1a;
+  font-family: 'HankenGrotesk';
+  font-weight: bold;
+  font-size: 12px;
+  padding: 5px 10px;
+  text-align: center;
+  border-bottom: 1px solid #1a1a1a;
+}
+.popupCookiesBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 14px 20px;
+  font-family: 'HankenGrotesk';
+  color: #1a1a1a;
+}
+.popupCookiesBody p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.popupCookiesToggles {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.popupCookiesToggleFila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.toggleCookies {
+  display: flex;
+  border: 1px solid #1a1a1a;
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.toggleOff,
+.toggleOn {
+  padding: 2px 10px;
+  font-family: 'HankenGrotesk';
+  font-weight: bold;
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  color: #1a1a1a;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toggleOff.toggleActivo,
+.toggleOn.toggleActivo {
+  background: #1a1a1a;
+  color: var(--blancoCrudo);
+  border-radius: 20px;
+}
+span.toggleOff,
+span.toggleOn {
+  cursor: default;
+}
+.popupCookiesBotones {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.botonRechazarCookies,
+.botonAceptarCookies {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-family: 'HankenGrotesk';
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.botonRechazarCookies {
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  color: #1a1a1a;
+}
+.botonAceptarCookies {
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  color: var(--blancoCrudo);
+}
+
+@media (max-width: 600px) {
+  .botonRechazarCookies,
+  .botonAceptarCookies {
+    padding: 7px 8px;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 340px) {
+  .popupCookiesOverlay {
+    padding: 8px;
+  }
+  .popupCookiesBody {
+    padding: 14px 10px;
+  }
+  .popupCookiesToggles {
+    gap: 6px;
+  }
+  .popupCookiesToggleFila {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .toggleOff,
+  .toggleOn {
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+}

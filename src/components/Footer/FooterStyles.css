@@ -1,0 +1,74 @@
+.contactFooter {
+  display: flex;
+  font-size: 15px;
+  padding: 10px 0;
+}
+.footerLinks {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: 'HankenGrotesk';
+  font-weight: bold;
+}
+.footerLinks span {
+  color: #1a1a1a;
+}
+.footerLinks button,
+.footerLinks .footerLinkBoton {
+  color: #1a1a1a;
+  background: transparent;
+  border: none;
+  font-weight: bold;
+  text-decoration: none;
+}
+.footerCarta .footerLinks span,
+.footerCarta .footerLinks button,
+.footerCarta .footerLinks .footerLinkBoton {
+  color: var(--blancoCrudo);
+}
+.cartaFooterSuperior{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--blancoCrudo);
+  padding-top: 30px;
+  width: var(--ancho-carta);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 70px;
+}
+.contactFooter.footerCarta {
+  width: var(--ancho-carta);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 0;
+  padding-right: 0;
+  padding-left: 0;
+  padding-bottom: 10px;
+}
+@media (max-width: 600px) {
+  .contactFooter{
+    padding: 10px;
+    font-size: 13px;
+  }
+  .cartaFooterSuperior,
+  .contactFooter.footerCarta {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+.cartaFooterTexto{
+  font-size: 22px;
+  line-height: 1.15;
+  font-family: 'korolev-compressed';
+  font-weight: bold;
+}
+.botonArriba{
+  background: transparent;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}

@@ -1,0 +1,69 @@
+.coctailCardContainer{
+  display: flex;
+  flex-direction: column;
+  padding: 10px 5px;
+  gap: 5px;
+  font-size: 15px;
+  min-width: 0;
+  width: 100%;
+}
+.infoCoctailContainer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+.gradientBox {
+  display: flex;
+  width: 8%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(247, 247, 17, 1) 0%,
+    rgba(107, 255, 142, 1) 46%,
+    rgba(79, 214, 0, 1) 100%
+  );
+  border: black solid 1px;
+  border-radius: 3px;
+}
+.infoBox {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  width: 100%;
+}
+.topInfo {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+.nombreCoctail {
+  flex: 1;
+  border: #020202 solid 1px;
+  border-radius: 3px;
+  background-color: bisque;
+  align-items: center;
+  padding: 2px;
+}
+.precioCoctail {
+  border: #020202 solid 1px;
+  border-radius: 3px;
+  background-color: bisque;
+  padding: 2px;
+}
+.ingredientesCoctail {
+  width: 100%;
+  border: #020202 solid 1px;
+  border-radius: 3px;
+  background-color: bisque;
+  padding: 2px;
+  min-width: 0;
+}
+.infoCoctailContainer img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+  border: #020202 solid 1px;
+}

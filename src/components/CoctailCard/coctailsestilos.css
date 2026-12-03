@@ -1,0 +1,319 @@
+.mainCardContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 15px;
+  overflow-y: auto;
+  padding: 0 10px;
+  background-color: #1a1a1a;
+}
+.mainCardContainer::-webkit-scrollbar {
+  display: none;
+}
+.coctailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  width: var(--ancho-carta);
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 0;
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  scroll-margin-top: var(--espacio-superior-carta, 0px);
+}
+.coctailSection + .coctailSection {
+  margin-top: 65px;
+}
+.infoCoctailContainer2 + .coctailListTitle {
+  margin-top: 50px;
+}
+@media (max-width: 600px) {
+  .coctailSection {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+.coctailListTitle {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--blancoCrudo);
+  font-size: 30px;
+  font-family: 'korolev-compressed';
+  font-weight: bold;
+}
+@media (max-width: 600px) {
+  .coctailListTitle {
+    font-size: 26px;
+  }
+}
+
+.coctailCardContainer2 {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+}
+
+.coctailListContainer2 {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex-shrink: 0;
+  min-height: 0;
+  margin-top: 20px;
+}
+.tarjetaBebidaWrap {
+  padding-bottom: 25px;
+  transition: padding-bottom 0.45s ease-in-out;
+}
+.tarjetaBebidaWrap.vacia {
+  padding-bottom: 0;
+}
+.tarjetaBebidaWrap.vacia .gradientBoxWrap {
+  min-height: 0;
+}
+.infoCoctailContainer2 {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+}
+.infoCoctailContainer2.sinStock > *:not(.sinStockOverlay) {
+  filter: grayscale(0.5);
+  opacity: 0.25;
+}
+.sinStockOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sinExistenciasSvg {
+  width: auto;
+  max-width: 90%;
+  height: 55%;
+  max-height: 32px;
+  transform: rotate(-6deg);
+}
+.gradientBoxWrap {
+  overflow: hidden;
+  min-height: 37.5px;
+  transition: width 0.45s ease-in-out, min-height 0.45s ease-in-out;
+}
+.gradientBox2 {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: black solid 1px;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.infoBox2 {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+@property --precio-col {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 0px;
+}
+.topInfo2 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  --precio-col: 0px;
+  transition: --precio-col 0.45s ease-in-out;
+  align-items: start;
+}
+.topInfo2.conPrecio {
+  --precio-col: 70px;
+}
+.topInfo2.precioSolo {
+  --precio-col: 100%;
+}
+.topInfo2.igualarAltura {
+  align-items: stretch;
+}
+.col1Stack {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.precioColWrap {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: var(--precio-col);
+  min-width: 0;
+  overflow: hidden;
+  max-height: 40.5px;
+  transition: max-height 0.45s ease-in-out;
+}
+.topInfo2:not(.filaArribaOcupada) .precioColWrap {
+  max-height: 0;
+  transition: max-height 0.45s ease-in-out;
+}
+.topInfo2.conPrecio .precioColWrap {
+  max-height: 120px;
+}
+.topInfo2.precioPersiana .precioColWrap {
+  width: 100%;
+  transition: max-height 0.45s ease-in-out;
+}
+.topInfo2.precioPersiana:not(.filaArribaOcupada) .precioColWrap {
+  max-height: 0;
+  transition: max-height 0.45s ease-in-out;
+}
+.encogeV {
+  max-height: 0;
+  overflow: hidden;
+  width: 100%;
+  transition: max-height 0.45s ease-in-out;
+}
+.encogeV.visible {
+  max-height: 120px;
+}
+.encogeV.ingredientes.visible {
+  transition-delay: 0.2s;
+}
+.encogeV.nombre {
+  clip-path: inset(0 0 0 0);
+  transition: max-height 0.45s ease-in-out, clip-path 0.45s ease-in-out, width 0.45s ease-in-out;
+}
+.encogeV.nombre.oculto-lateral {
+  clip-path: inset(0 100% 0 0);
+}
+.encogeV.nombre.visible.oculto-lateral {
+  max-height: 40.5px;
+}
+.encogeV.nombre.persiana-vertical {
+  transition: max-height 0.45s ease-in-out;
+}
+.encogeV.imagen.visible {
+  max-height: 400px;
+  transition-delay: 0.1s;
+}
+.encogeV.grafica.visible {
+  transition-delay: 0.23s;
+}
+.nombreCoctail2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: #020202 solid 1px;
+  border-radius: 3px;
+  background-color: var(--blancoCrudo);
+  padding: 2px 5px;
+  font-size: 23px;
+  font-family: 'korolev';
+  font-weight: bold;
+}
+.estrellaFavorito {
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+.precioCoctail2 {
+  border: #020202 solid 1px;
+  border-radius: 3px;
+  background-color: var(--blancoCrudo);
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 23px;
+  font-family: 'korolev-condensed';
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.ingredientesCoctail2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: #020202 solid 1px;
+  border-radius: 3px;
+  background-color: var(--blancoCrudo);
+  padding: 2px 5px;
+  font-family: "HankenGrotesk";
+  font-size: 16px;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .nombreCoctail2 {
+    font-size: 21px;
+  }
+  .precioCoctail2 {
+    font-size: 21px;
+  }
+  .ingredientesCoctail2 {
+    font-size: 14px;
+  }
+}
+.imgContainer2 {
+  overflow: hidden;
+  border-radius: 3px;
+  border: #020202 solid 1px;
+  aspect-ratio: 4/3;
+}
+.imgContainer2 .fotoCocktail {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.paisBox2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: black solid 1px;
+  border-radius: 3px;
+  background-color: var(--blancoCrudo);
+}
+.paisTexto {
+  font-family: "FragmentMono";
+  white-space: nowrap;
+  text-align: center;
+  padding: 4px 0;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+.graficaSaboresBox {
+  width: 100%;
+  height: 55px;
+  flex-shrink: 0;
+  border: black solid 1px;
+  border-radius: 3px;
+  background-color: var(--blancoCrudo);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 4px;
+}

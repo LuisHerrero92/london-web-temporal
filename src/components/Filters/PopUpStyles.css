@@ -1,0 +1,118 @@
+.popupOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.popupOrdenar {
+  width: min(480px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 5px;
+  background: var(--blancoCrudo);
+}
+
+.popupOrdenar::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 600px) {
+  .popupOrdenar {
+    width: 100%;
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+}
+.popupOrdenarHeader {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(243, 102, 50);
+  color: #020202;
+  font-family: 'HankenGrotesk';
+  font-weight: bold;
+  font-size: 12px;
+  padding: 2px 0;
+  border: 1px solid #1a1a1a;
+}
+.popupCerrar {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #020202;
+  font-family: 'HankenGrotesk';
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+.popupOrdenarBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  font-family: 'HankenGrotesk';
+  font-size: 15px;
+  color: #020202;
+  border: 1px solid #1a1a1a;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+}
+.popupOrdenarFila {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(2px, 1vw, 4px);
+  white-space: nowrap;
+  font-size: clamp(10px, 3.4vw, 15px);
+}
+.popupOrdenarNumero {
+  font-weight: 700;
+  font-size: 0.6em;
+  align-self: flex-start;
+  line-height: 2;
+}
+.popupOrdenarNombre {
+  font-weight: 700;
+  font-size: 1em;
+  margin-right: auto;
+}
+.popupOrdenarOpciones {
+  display: flex;
+  gap: clamp(2px, 1vw, 4px);
+  font-weight: 700;
+}
+.opcionOrden {
+  background: transparent;
+  border: none;
+  font-family: 'HankenGrotesk';
+  font-size: 1em;
+  font-weight: 700;
+  color: #020202;
+  cursor: pointer;
+}
+.opcionOrden.opcionOrdenActiva {
+  text-decoration: underline;
+}
+.popupLimpiarFiltro {
+  align-self: center;
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-family: 'HankenGrotesk';
+  font-weight: 700;
+  font-size: 13px;
+  color: #020202;
+  cursor: pointer;
+}
+
